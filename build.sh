@@ -3,7 +3,8 @@
 set -e
 cd "$(dirname "$0")"
 app="$HOME/Applications/SubConvert.app"
-mkdir -p build "$app/Contents/MacOS"
+mkdir -p build "$app/Contents/MacOS" "$app/Contents/Resources"
+cp AppIcon.icns "$app/Contents/Resources/"
 swiftc -O -swift-version 5 -parse-as-library -target arm64-apple-macosx26.0 Engine.swift App.swift -o build/SubConvert
 build/SubConvert --selftest
 cp build/SubConvert "$app/Contents/MacOS/SubConvert"
@@ -15,7 +16,8 @@ cat > "$app/Contents/Info.plist" <<'P'
 <key>CFBundleName</key><string>SubConvert</string>
 <key>CFBundleExecutable</key><string>SubConvert</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.2</string>
+<key>CFBundleShortVersionString</key><string>1.3</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>LSMinimumSystemVersion</key><string>26.0</string>
 <key>CFBundleDocumentTypes</key><array><dict>
 <key>CFBundleTypeRole</key><string>Viewer</string>

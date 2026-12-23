@@ -104,6 +104,14 @@ struct Job: Identifiable {
     }
 }
 
+@MainActor func openSite() {
+    let site = URL(string: "https://gautamjaincoder.github.io/Privateparty/")!
+    // Safari can't stream a film to the other person, so prefer Chrome.
+    if let chrome = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.google.Chrome") {
+        NSWorkspace.shared.open([site], withApplicationAt: chrome, configuration: NSWorkspace.OpenConfiguration())
+    } else { NSWorkspace.shared.open(site) }
+}
+
 struct ContentView: View {
     @ObservedObject var model = Model.shared
     var running: Bool { model.task != nil }
@@ -154,6 +162,10 @@ struct ContentView: View {
                 Button("Add Files…") { model.picking = true }
                 Button("Clear") { model.jobs = [] }.disabled(running || model.jobs.isEmpty)
                 Spacer()
+                Button("Private Party", systemImage: "arrow.up.right.square") { openSite() }
+                    .buttonStyle(.link)
+                    .help("Opens the Private Party website, for watching films together")
+                Spacer()
                 if running {
                     Button("Stop", role: .cancel) { model.task?.cancel() }
                 } else {
@@ -196,11 +208,7 @@ struct ContentView: View {
                     // A website can't be handed a file, so show it in Finder ready to drag in.
                     Button("Watch Together") {
                         NSWorkspace.shared.activateFileViewerSelecting([film])
-                        let site = URL(string: "https://gautamjaincoder.github.io/Privateparty/")!
-                        // Safari can't stream a film to the other person, so prefer Chrome.
-                        if let chrome = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.google.Chrome") {
-                            NSWorkspace.shared.open([site], withApplicationAt: chrome, configuration: NSWorkspace.OpenConfiguration())
-                        } else { NSWorkspace.shared.open(site) }
+                        openSite()
                     }
                     .help("Opens Private Party in your browser and shows this file in Finder, ready to drag in")
                 }

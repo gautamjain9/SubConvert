@@ -1,3 +1,5 @@
+<img src="icon.png" width="128" alt="SubConvert logo">
+
 # SubConvert
 
 A small Mac app that converts videos and gets subtitles out of them. Everything happens on your Mac, nothing is uploaded, and there is no file size limit.
@@ -10,7 +12,7 @@ A small Mac app that converts videos and gets subtitles out of them. Everything 
 
 ## Watch it with someone
 
-[Private Party](https://gautamjaincoder.github.io/Privateparty/) is a free website for watching a film in sync, with a call and chat. When SubConvert finishes an MP4, click **Watch Together**: the site opens and Finder shows your file, ready to drag in.
+[Private Party](https://gautamjaincoder.github.io/Privateparty/) is a free website for watching a film in sync, with a call and chat. When SubConvert finishes an MP4, click **Watch Together**: the site opens and Finder shows your file, ready to drag in. The **Private Party** link at the bottom of the window opens the site at any time.
 
 The site can fix Dolby sound by itself. Use SubConvert for DTS and TrueHD sound, burned-in subtitles, or subtitles written from speech.
 
